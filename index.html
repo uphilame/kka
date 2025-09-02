@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Lesson: Memahami Koding dan Kecerdasan Artifisial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .nature-bg {
+            background: linear-gradient(135deg, #2d5016 0%, #4a7c59 50%, #68bb59 100%);
+        }
+        
+        .leaf-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M30 30c0-11.046-8.954-20-20-20s-20 8.954-20 20 8.954 20 20 20 20-8.954 20-20zm0 0c0 11.046 8.954 20 20 20s20-8.954 20-20-8.954-20-20-20-20 8.954-20 20z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .zoom-in {
+            animation: zoomIn 0.3s ease-out;
+        }
+        
+        @keyframes zoomIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .btn-nature {
+            background: linear-gradient(135deg, #4a7c59, #68bb59);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-nature:hover {
+            background: linear-gradient(135deg, #3d6b4a, #5aa84a);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #4a7c59, #68bb59);
+        }
+        
+        .card-nature {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(106, 187, 89, 0.3);
+        }
+    </style>
+</head>
+<body class="nature-bg leaf-pattern min-h-screen">
+    <div id="app" class="container mx-auto px-4 py-6 max-w-4xl">
+
+
+        <!-- Progress Bar -->
+        <div class="mb-6">
+            <div class="bg-white bg-opacity-20 rounded-full h-3">
+                <div id="progressBar" class="progress-bar h-3 rounded-full transition-all duration-500" style="width: 5%"></div>
+            </div>
+            <div class="text-white text-sm mt-2 text-center">
+                <span id="progressText">Slide 1 dari 20</span>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div id="contentArea" class="card-nature rounded-2xl p-8 shadow-2xl zoom-in">
+            <div class="text-center mb-6">
+                <h3 class="text-2xl font-bold text-green-800 mb-2">📚 Koding dan Kecerdasan Artifisial</h3>
+                <p class="text-green-600">Slide <span id="slideNumber">1</span> dari 20</p>
+            </div>
+            
+            <div id="slideContent" class="slide-in min-h-[400px]">
+                <!-- Slide content will be populated by JavaScript -->
+            </div>
+            
+            <div class="flex justify-between mt-8">
+                <button id="prevSlide" onclick="previousSlide()" class="btn-nature text-white px-6 py-3 rounded-lg disabled:opacity-50" disabled>
+                    ← Sebelumnya
+                </button>
+                <button id="nextSlide" onclick="nextSlide()" class="btn-nature text-white px-6 py-3 rounded-lg">
+                    Selanjutnya →
+                </button>
+            </div>
+        </div>
+
+        <!-- Completion Message -->
+        <div id="completionMessage" class="card-nature rounded-2xl p-8 shadow-2xl mt-6 text-center hidden">
+            <div class="text-6xl mb-4">🎉</div>
+            <h3 class="text-2xl font-bold text-green-800 mb-4">Selamat! Kamu telah menyelesaikan mini lesson!</h3>
+            <p class="text-green-700 mb-6">Kamu sudah mempelajari 20 slide tentang koding dan kecerdasan artifisial.</p>
+            <button onclick="restartLesson()" class="btn-nature text-white px-6 py-3 rounded-lg">
+                🔄 Mulai Ulang
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentSlide = 0;
+
+        // Slide content for mini-lesson (20 slides)
+        const slides = [
+            {
+                title: "Apa itu Koding? 💻",
+                content: `
+                    <div class="bg-blue-50 p-6 rounded-xl">
+                        <p class="text-lg mb-4"><strong>Koding</strong> adalah cara kita berkomunikasi dengan komputer menggunakan bahasa khusus.</p>
+                        <div class="grid grid-cols-2 gap-4 mt-4">
+                            <div class="bg-white p-4 rounded-lg">
+                                <div class="text-2xl mb-2">👨‍💻</div>
+                                <p class="text-sm">Seperti memberikan instruksi step-by-step kepada komputer</p>
+                            </div>
+                            <div class="bg-white p-4 rounded-lg">
+                                <div class="text-2xl mb-2">🔤</div>
+                                <p class="text-sm">Menggunakan bahasa pemrograman seperti Python, JavaScript</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Contoh Koding dalam Kehidupan 🌍",
+                content: `
+                    <div class="space-y-4">
+                        <div class="bg-green-50 p-4 rounded-lg flex items-center">
+                            <div class="text-3xl mr-4">📱</div>
+                            <div>
+                                <h4 class="font-semibold">Aplikasi Mobile</h4>
+                                <p class="text-sm text-gray-600">WhatsApp, Instagram, TikTok</p>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg flex items-center">
+                            <div class="text-3xl mr-4">🎮</div>
+                            <div>
+                                <h4 class="font-semibold">Game</h4>
+                                <p class="text-sm text-gray-600">Mobile Legends, Minecraft, Roblox</p>
+                            </div>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg flex items-center">
+                            <div class="text-3xl mr-4">🌐</div>
+                            <div>
+                                <h4 class="font-semibold">Website</h4>
+                                <p class="text-sm text-gray-600">Google, YouTube, Facebook</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Apa itu Kecerdasan Artifisial (KA)? 🤖",
+                content: `
+                    <div class="bg-purple-50 p-6 rounded-xl">
+                        <p class="text-lg mb-4"><strong>KA</strong> adalah teknologi yang membuat komputer bisa "berpikir" dan belajar seperti manusia.</p>
+                        <div class="bg-white p-4 rounded-lg mt-4">
+                            <h4 class="font-semibold mb-2">Karakteristik KA:</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li>✅ Bisa belajar dari data</li>
+                                <li>✅ Membuat keputusan</li>
+                                <li>✅ Mengenali pola</li>
+                                <li>✅ Memecahkan masalah</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "KA di Sekitar Kita 🏠",
+                content: `
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-red-50 p-4 rounded-lg text-center">
+                            <div class="text-3xl mb-2">🎵</div>
+                            <h4 class="font-semibold">Spotify</h4>
+                            <p class="text-xs">Merekomendasikan lagu favoritmu</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg text-center">
+                            <div class="text-3xl mb-2">📺</div>
+                            <h4 class="font-semibold">YouTube</h4>
+                            <p class="text-xs">Menyarankan video menarik</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg text-center">
+                            <div class="text-3xl mb-2">🗺️</div>
+                            <h4 class="font-semibold">Google Maps</h4>
+                            <p class="text-xs">Mencari rute tercepat</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg text-center">
+                            <div class="text-3xl mb-2">🛒</div>
+                            <h4 class="font-semibold">Shopee</h4>
+                            <p class="text-xs">Menampilkan produk yang kamu suka</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Hubungan Koding dan KA 🔗",
+                content: `
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-6 rounded-xl">
+                        <div class="text-center mb-4">
+                            <div class="text-4xl mb-2">💻 ➕ 🤖 = ✨</div>
+                            <p class="font-semibold">Koding + KA = Teknologi Canggih</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg">
+                            <p class="text-sm mb-2"><strong>Koding</strong> adalah alat untuk membuat KA</p>
+                            <p class="text-sm mb-2"><strong>KA</strong> dibuat menggunakan koding khusus</p>
+                            <p class="text-sm"><strong>Keduanya</strong> bekerja sama menciptakan solusi pintar</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Bahasa Pemrograman Populer 📝",
+                content: `
+                    <div class="space-y-3">
+                        <div class="bg-yellow-50 p-4 rounded-lg flex items-center">
+                            <div class="w-8 h-8 bg-yellow-400 rounded mr-3"></div>
+                            <div>
+                                <h4 class="font-semibold">Python 🐍</h4>
+                                <p class="text-xs">Mudah dipelajari, bagus untuk KA</p>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg flex items-center">
+                            <div class="w-8 h-8 bg-blue-400 rounded mr-3"></div>
+                            <div>
+                                <h4 class="font-semibold">JavaScript 🌐</h4>
+                                <p class="text-xs">Untuk website dan aplikasi web</p>
+                            </div>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg flex items-center">
+                            <div class="w-8 h-8 bg-green-400 rounded mr-3"></div>
+                            <div>
+                                <h4 class="font-semibold">Scratch 🎨</h4>
+                                <p class="text-xs">Visual programming untuk pemula</p>
+                            </div>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg flex items-center">
+                            <div class="w-8 h-8 bg-purple-400 rounded mr-3"></div>
+                            <div>
+                                <h4 class="font-semibold">Java ☕</h4>
+                                <p class="text-xs">Untuk aplikasi besar dan Android</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Jenis-jenis KA 🎭",
+                content: `
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="bg-pink-50 p-4 rounded-lg">
+                            <h4 class="font-semibold flex items-center mb-2">
+                                <span class="text-2xl mr-2">👁️</span>
+                                Computer Vision
+                            </h4>
+                            <p class="text-sm">KA yang bisa "melihat" dan mengenali gambar</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold flex items-center mb-2">
+                                <span class="text-2xl mr-2">🗣️</span>
+                                Natural Language Processing
+                            </h4>
+                            <p class="text-sm">KA yang memahami bahasa manusia</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold flex items-center mb-2">
+                                <span class="text-2xl mr-2">🎯</span>
+                                Machine Learning
+                            </h4>
+                            <p class="text-sm">KA yang belajar dari data</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Kesalahan Umum tentang KA ❌",
+                content: `
+                    <div class="space-y-4">
+                        <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-400">
+                            <h4 class="font-semibold text-red-800 mb-2">❌ Mitos: KA akan menggantikan semua pekerjaan</h4>
+                            <p class="text-sm text-red-700">✅ Fakta: KA membantu manusia bekerja lebih efisien</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-400">
+                            <h4 class="font-semibold text-red-800 mb-2">❌ Mitos: KA bisa berpikir seperti manusia 100%</h4>
+                            <p class="text-sm text-red-700">✅ Fakta: KA hanya mengikuti pola yang dipelajari</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-400">
+                            <h4 class="font-semibold text-red-800 mb-2">❌ Mitos: Koding itu sulit dan hanya untuk jenius</h4>
+                            <p class="text-sm text-red-700">✅ Fakta: Siapa saja bisa belajar koding dengan latihan</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Cara Kerja KA Sederhana 🔄",
+                content: `
+                    <div class="bg-gradient-to-r from-purple-50 to-blue-50 p-6 rounded-xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-center">
+                                <div class="text-3xl mb-1">📊</div>
+                                <p class="text-sm font-semibold">Data</p>
+                                <p class="text-xs">Informasi untuk belajar</p>
+                            </div>
+                            <div class="text-2xl">→</div>
+                            <div class="text-center">
+                                <div class="text-3xl mb-1">🧠</div>
+                                <p class="text-sm font-semibold">Algoritma</p>
+                                <p class="text-xs">Cara memproses data</p>
+                            </div>
+                            <div class="text-2xl">→</div>
+                            <div class="text-center">
+                                <div class="text-3xl mb-1">💡</div>
+                                <p class="text-sm font-semibold">Prediksi</p>
+                                <p class="text-xs">Hasil atau keputusan</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg text-center">
+                            <p class="text-sm"><strong>Contoh:</strong> Data foto kucing → KA belajar → Bisa mengenali kucing baru</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Profesi di Bidang Teknologi 👨‍💼",
+                content: `
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <div class="text-2xl mb-2">👨‍💻</div>
+                            <h4 class="font-semibold text-sm">Programmer</h4>
+                            <p class="text-xs">Membuat aplikasi dan website</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <div class="text-2xl mb-2">🤖</div>
+                            <h4 class="font-semibold text-sm">KA Engineer</h4>
+                            <p class="text-xs">Mengembangkan sistem KA</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <div class="text-2xl mb-2">📊</div>
+                            <h4 class="font-semibold text-sm">Data Scientist</h4>
+                            <p class="text-xs">Menganalisis data besar</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <div class="text-2xl mb-2">🎨</div>
+                            <h4 class="font-semibold text-sm">UI/UX Designer</h4>
+                            <p class="text-xs">Mendesain tampilan aplikasi</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Etika dalam KA 🤝",
+                content: `
+                    <div class="space-y-4">
+                        <div class="bg-green-50 p-4 rounded-lg border-l-4 border-green-400">
+                            <h4 class="font-semibold text-green-800 mb-2">✅ Yang Baik:</h4>
+                            <ul class="text-sm text-green-700 space-y-1">
+                                <li>• Membantu menyelesaikan masalah</li>
+                                <li>• Melindungi privasi pengguna</li>
+                                <li>• Adil untuk semua orang</li>
+                                <li>• Transparan dalam cara kerja</li>
+                            </ul>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg border-l-4 border-red-400">
+                            <h4 class="font-semibold text-red-800 mb-2">❌ Yang Harus Dihindari:</h4>
+                            <ul class="text-sm text-red-700 space-y-1">
+                                <li>• Menyebarkan informasi palsu</li>
+                                <li>• Diskriminasi atau bias</li>
+                                <li>• Melanggar privasi orang lain</li>
+                                <li>• Digunakan untuk hal jahat</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Masa Depan KA dan Koding 🚀",
+                content: `
+                    <div class="bg-gradient-to-r from-blue-50 to-purple-50 p-6 rounded-xl">
+                        <h4 class="font-semibold text-center mb-4">Teknologi Masa Depan</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-white p-3 rounded-lg text-center">
+                                <div class="text-2xl mb-1">🚗</div>
+                                <p class="text-xs">Mobil Otonom</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg text-center">
+                                <div class="text-2xl mb-1">🏥</div>
+                                <p class="text-xs">AI Dokter</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg text-center">
+                                <div class="text-2xl mb-1">🏠</div>
+                                <p class="text-xs">Smart Home</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg text-center">
+                                <div class="text-2xl mb-1">🌍</div>
+                                <p class="text-xs">AI Lingkungan</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg mt-4 text-center">
+                            <p class="text-sm font-semibold">Kamu bisa menjadi bagian dari masa depan ini! 🌟</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Langkah Pertama Belajar Koding 👶",
+                content: `
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">1️⃣ Mulai dengan Scratch</h4>
+                            <p class="text-sm">Platform visual yang mudah untuk pemula</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">2️⃣ Belajar Logika Dasar</h4>
+                            <p class="text-sm">Urutan, pengulangan, dan kondisi</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">3️⃣ Praktik Rutin</h4>
+                            <p class="text-sm">15-30 menit setiap hari</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">4️⃣ Bergabung Komunitas</h4>
+                            <p class="text-sm">Belajar bersama teman-teman</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Tools dan Platform Belajar 🛠️",
+                content: `
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-orange-50 p-4 rounded-lg text-center">
+                            <div class="text-3xl mb-2">🎨</div>
+                            <h4 class="font-semibold text-sm">Scratch</h4>
+                            <p class="text-xs">Drag & drop programming</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg text-center">
+                            <div class="text-3xl mb-2">🎮</div>
+                            <h4 class="font-semibold text-sm">Code.org</h4>
+                            <p class="text-xs">Game-based learning</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg text-center">
+                            <div class="text-3xl mb-2">🐍</div>
+                            <h4 class="font-semibold text-sm">Python for Kids</h4>
+                            <p class="text-xs">Text-based programming</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg text-center">
+                            <div class="text-3xl mb-2">🤖</div>
+                            <h4 class="font-semibold text-sm">MIT App Inventor</h4>
+                            <p class="text-xs">Membuat aplikasi mobile</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "AI dalam Pendidikan 📚",
+                content: `
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-lg flex items-center">
+                            <div class="text-3xl mr-4">🎯</div>
+                            <div>
+                                <h4 class="font-semibold">Pembelajaran Personal</h4>
+                                <p class="text-sm text-gray-600">AI menyesuaikan materi dengan kemampuan siswa</p>
+                            </div>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg flex items-center">
+                            <div class="text-3xl mr-4">📝</div>
+                            <div>
+                                <h4 class="font-semibold">Penilaian Otomatis</h4>
+                                <p class="text-sm text-gray-600">AI membantu guru menilai tugas dengan cepat</p>
+                            </div>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg flex items-center">
+                            <div class="text-3xl mr-4">💬</div>
+                            <div>
+                                <h4 class="font-semibold">Chatbot Pembelajaran</h4>
+                                <p class="text-sm text-gray-600">AI menjawab pertanyaan siswa 24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Koding untuk Anak-anak 👦👧",
+                content: `
+                    <div class="bg-gradient-to-r from-pink-50 to-blue-50 p-6 rounded-xl">
+                        <h4 class="font-semibold text-center mb-4">Mengapa Anak-anak Harus Belajar Koding?</h4>
+                        <div class="grid grid-cols-1 gap-3">
+                            <div class="bg-white p-3 rounded-lg flex items-center">
+                                <div class="text-2xl mr-3">🧠</div>
+                                <p class="text-sm">Melatih logika dan pemecahan masalah</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg flex items-center">
+                                <div class="text-2xl mr-3">🎨</div>
+                                <p class="text-sm">Mengembangkan kreativitas</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg flex items-center">
+                                <div class="text-2xl mr-3">🤝</div>
+                                <p class="text-sm">Meningkatkan kemampuan kerja sama</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg flex items-center">
+                                <div class="text-2xl mr-3">🚀</div>
+                                <p class="text-sm">Mempersiapkan masa depan digital</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Contoh Proyek Sederhana 🎯",
+                content: `
+                    <div class="space-y-4">
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">🎮 Game Sederhana</h4>
+                            <p class="text-sm">Membuat game tebak angka atau tic-tac-toe</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">📱 Aplikasi Kalkulator</h4>
+                            <p class="text-sm">Kalkulator sederhana untuk operasi matematika</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">🎨 Animasi Karakter</h4>
+                            <p class="text-sm">Membuat karakter bergerak di layar</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <h4 class="font-semibold mb-2">📊 Grafik Sederhana</h4>
+                            <p class="text-sm">Menampilkan data dalam bentuk chart</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "AI dalam Kehidupan Sehari-hari 🏡",
+                content: `
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-red-50 p-4 rounded-lg text-center">
+                            <div class="text-3xl mb-2">📞</div>
+                            <h4 class="font-semibold text-sm">Asisten Virtual</h4>
+                            <p class="text-xs">Siri, Google Assistant, Alexa</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg text-center">
+                            <div class="text-3xl mb-2">📸</div>
+                            <h4 class="font-semibold text-sm">Kamera Pintar</h4>
+                            <p class="text-xs">Auto focus, face detection</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg text-center">
+                            <div class="text-3xl mb-2">🚗</div>
+                            <h4 class="font-semibold text-sm">Transportasi</h4>
+                            <p class="text-xs">Gojek, Grab route optimization</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg text-center">
+                            <div class="text-3xl mb-2">🛍️</div>
+                            <h4 class="font-semibold text-sm">E-commerce</h4>
+                            <p class="text-xs">Rekomendasi produk</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                title: "Rangkuman Pembelajaran 📋",
+                content: `
+                    <div class="bg-gradient-to-r from-green-50 to-blue-50 p-6 rounded-xl">
+                        <h4 class="font-semibold text-center mb-4">Yang Sudah Kita Pelajari:</h4>
+                        <div class="space-y-3">
+                            <div class="flex items-center bg-white p-3 rounded-lg">
+                                <div class="text-2xl mr-3">💻</div>
+                                <p class="text-sm">Koding adalah cara berkomunikasi dengan komputer</p>
+                            </div>
+                            <div class="flex items-center bg-white p-3 rounded-lg">
+                                <div class="text-2xl mr-3">🤖</div>
+                                <p class="text-sm">AI membuat komputer bisa "berpikir" dan belajar</p>
+                            </div>
+                            <div class="flex items-center bg-white p-3 rounded-lg">
+                                <div class="text-2xl mr-3">🔗</div>
+                                <p class="text-sm">Koding dan AI bekerja sama menciptakan teknologi canggih</p>
+                            </div>
+                            <div class="flex items-center bg-white p-3 rounded-lg">
+                                <div class="text-2xl mr-3">🌟</div>
+                                <p class="text-sm">Siapa saja bisa belajar dan berkarya di bidang ini</p>
+                            </div>
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        // Initialize the lesson
+        function init() {
+            displaySlide();
+        }
+
+        function displaySlide() {
+            const slide = slides[currentSlide];
+            document.getElementById('slideContent').innerHTML = `
+                <div class="slide-in">
+                    <h3 class="text-xl font-bold text-green-800 mb-6">${slide.title}</h3>
+                    ${slide.content}
+                </div>
+            `;
+            
+            document.getElementById('slideNumber').textContent = currentSlide + 1;
+            
+            // Update progress bar
+            const progress = ((currentSlide + 1) / slides.length) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('progressText').textContent = `Slide ${currentSlide + 1} dari ${slides.length}`;
+            
+            // Update navigation buttons
+            document.getElementById('prevSlide').disabled = currentSlide === 0;
+            
+            if (currentSlide === slides.length - 1) {
+                document.getElementById('nextSlide').textContent = 'Selesai ✅';
+            } else {
+                document.getElementById('nextSlide').textContent = 'Selanjutnya →';
+            }
+        }
+
+        function nextSlide() {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                displaySlide();
+                
+                // Add zoom animation to content
+                const content = document.getElementById('contentArea');
+                content.classList.remove('zoom-in');
+                setTimeout(() => content.classList.add('zoom-in'), 10);
+                
+                // Play nature sound effect
+                playNatureSound();
+            } else {
+                // Show completion message
+                document.getElementById('contentArea').classList.add('hidden');
+                document.getElementById('completionMessage').classList.remove('hidden');
+                document.getElementById('completionMessage').classList.add('zoom-in');
+            }
+        }
+
+        function previousSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                displaySlide();
+                
+                // Add zoom animation to content
+                const content = document.getElementById('contentArea');
+                content.classList.remove('zoom-in');
+                setTimeout(() => content.classList.add('zoom-in'), 10);
+                
+                // Play nature sound effect
+                playNatureSound();
+            }
+        }
+
+        function restartLesson() {
+            currentSlide = 0;
+            document.getElementById('contentArea').classList.remove('hidden');
+            document.getElementById('completionMessage').classList.add('hidden');
+            displaySlide();
+        }
+
+        function playNatureSound() {
+            // Simulate nature sound effect with visual feedback
+            const soundIndicator = document.createElement('div');
+            soundIndicator.className = 'fixed top-4 right-4 bg-green-500 text-white px-3 py-1 rounded-full text-sm z-50';
+            soundIndicator.innerHTML = '🐦 ♪';
+            document.body.appendChild(soundIndicator);
+            
+            setTimeout(() => {
+                soundIndicator.remove();
+            }, 1000);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'ArrowRight' || event.key === ' ') {
+                event.preventDefault();
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+                previousSlide();
+            }
+        });
+
+        // Initialize the lesson when page loads
+        window.onload = init;
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'978a8eb767e99e29',t:'MTc1Njc5MDQxOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
